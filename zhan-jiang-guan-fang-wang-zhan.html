@@ -1,0 +1,943 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="站匠為小商戶製作一頁式網站，不限地區，線上委託，先看示範，合適才落單，開業首批訂單 HK$800。">
+<link rel="icon" href="data:,">
+<title>站匠｜小店網站製作</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f6f5; --surface:#ffffff; --ink:#14201e; --muted:#5a6b68;
+  --teal:#0d5c55; --teal-deep:#083f3a; --teal-soft:#e2efec;
+  --seal:#c0392b; --line:#d9e2df; --gold:#b98a2f;
+  --shadow:0 24px 60px rgba(8,63,58,.14);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0c1514; --surface:#14201e; --ink:#eef4f2; --muted:#a7bab5;
+    --teal:#3fae9f; --teal-deep:#0a2e2a; --teal-soft:#1a2f2c;
+    --seal:#e05a4a; --line:#263a37; --gold:#d4a94e;
+    --shadow:0 24px 60px rgba(0,0,0,.45);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Noto Sans TC",system-ui,-apple-system,"PingFang HK","Microsoft JhengHei",sans-serif;
+  line-height:1.7;-webkit-font-smoothing:antialiased;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+}
+h1,h2,h3,.serif{font-family:"Noto Serif TC","Songti TC",serif;line-height:1.25;margin:0}
+p{margin:0}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+button{font:inherit;cursor:pointer}
+
+/* ---------- header ---------- */
+header{
+  position:sticky;top:0;z-index:50;
+  background:color-mix(in srgb,var(--bg) 88%,transparent);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.nav{display:flex;align-items:center;gap:16px;min-height:64px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;margin-right:auto;padding:6px 0}
+.seal{
+  width:42px;height:42px;flex:none;border-radius:8px;background:var(--seal);color:#fff;
+  display:grid;place-items:center;font-family:"Noto Serif TC",serif;font-weight:900;
+  font-size:15px;line-height:1.1;letter-spacing:1px;text-align:center;
+  box-shadow:inset 0 0 0 2px rgba(255,255,255,.35);
+}
+.brand-name{font-family:"Noto Serif TC",serif;font-weight:900;font-size:22px;letter-spacing:4px}
+.brand-sub{display:block;font-size:10px;letter-spacing:3px;color:var(--muted);font-weight:500}
+.nav-links{display:flex;gap:4px}
+.nav-links a{
+  text-decoration:none;font-weight:500;font-size:15px;color:var(--muted);
+  padding:10px 12px;border-radius:8px;min-height:40px;display:inline-flex;align-items:center;
+}
+.nav-links a:hover{color:var(--teal);background:var(--teal-soft)}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:48px;padding:12px 24px;border-radius:999px;border:1px solid transparent;
+  font-weight:700;font-size:16px;text-decoration:none;transition:transform .15s,background .15s;
+}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:var(--teal);color:#fff}
+.btn-primary:hover{background:var(--teal-deep)}
+@media (prefers-color-scheme: dark){.btn-primary{color:#06231f}.btn-primary:hover{background:#57c2b2}}
+.btn-ghost{background:transparent;border-color:var(--line);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--teal);color:var(--teal)}
+.nav .btn{min-height:42px;padding:8px 18px;font-size:15px}
+.brand-sub{white-space:nowrap}
+.nav .btn{white-space:nowrap}
+@media (max-width:760px){
+  .nav-links{display:none}
+  .brand-name{font-size:20px;letter-spacing:2px}
+  .brand-sub{font-size:9px;letter-spacing:1.5px}
+  .nav .btn{padding:8px 14px;font-size:14px}
+  .nav{gap:10px}
+}
+
+/* ---------- hero ---------- */
+.hero{padding:56px 0 64px;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;
+  letter-spacing:2px;color:var(--teal);background:var(--teal-soft);
+  padding:6px 14px;border-radius:999px;margin-bottom:20px;
+}
+.hero h1{font-size:clamp(36px,6vw,58px);font-weight:900;letter-spacing:1px}
+.hero h1 .accent{color:var(--teal);position:relative;white-space:nowrap}
+.hero h1 .accent::after{
+  content:"";position:absolute;left:0;right:0;bottom:4px;height:10px;
+  background:color-mix(in srgb,var(--gold) 35%,transparent);z-index:-1;border-radius:2px;
+}
+.hero-lead{margin-top:20px;font-size:17px;color:var(--muted);max-width:34em}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.hero-points{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:28px;font-size:14px;font-weight:500;color:var(--muted)}
+.hero-points span{display:inline-flex;align-items:center;gap:7px}
+.tick{width:18px;height:18px;flex:none;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center}
+.tick svg{width:11px;height:11px}
+
+/* browser mockup */
+.mock{
+  background:var(--surface);border:1px solid var(--line);border-radius:16px;
+  box-shadow:var(--shadow);overflow:hidden;transform:rotate(1.2deg);
+}
+.mock-bar{display:flex;align-items:center;gap:6px;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--teal-soft)}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.dot:first-child{background:var(--seal)}
+.mock-url{
+  margin-left:8px;flex:1;background:var(--surface);border:1px solid var(--line);
+  border-radius:999px;font-size:12px;color:var(--muted);padding:3px 12px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.mock-body{padding:26px 26px 30px}
+.mock-tag{font-size:11px;font-weight:700;letter-spacing:3px;color:var(--seal)}
+.mock-title{font-family:"Noto Serif TC",serif;font-size:30px;font-weight:900;margin-top:6px}
+.mock-desc{color:var(--muted);font-size:14px;margin-top:8px}
+.mock-rows{margin-top:18px;border-top:1px solid var(--line)}
+.mock-row{display:flex;justify-content:space-between;gap:16px;padding:10px 2px;border-bottom:1px solid var(--line);font-size:14px}
+.mock-row b{font-weight:700}
+.mock-row span{color:var(--muted);text-align:right}
+.mock-btn{
+  margin-top:20px;display:flex;align-items:center;justify-content:center;gap:8px;
+  background:var(--teal);color:#fff;font-weight:700;border-radius:999px;padding:12px;font-size:15px;
+}
+@media (prefers-color-scheme: dark){.mock-btn{color:#06231f}}
+@media (max-width:880px){
+  .hero{padding:36px 0 48px}
+  .hero-grid{grid-template-columns:1fr;gap:36px}
+  .mock{transform:none;max-width:480px}
+}
+
+/* ---------- mission ---------- */
+.mission{padding:0 0 72px}
+.mission-inner{max-width:780px;margin:0 auto;text-align:center;padding:44px 28px 0;border-top:1px solid var(--line)}
+.mission-seal{
+  width:46px;height:46px;margin:0 auto 18px;border-radius:9px;background:var(--seal);color:#fff;
+  display:grid;place-items:center;font-family:"Noto Serif TC",serif;font-weight:900;
+  font-size:16px;line-height:1.15;letter-spacing:2px;box-shadow:inset 0 0 0 2px rgba(255,255,255,.35);
+}
+.mission-kicker{font-size:13px;font-weight:700;letter-spacing:4px;color:var(--seal);margin-bottom:14px}
+.mission h2{font-size:clamp(27px,4.4vw,40px);font-weight:900;letter-spacing:1px;text-wrap:balance}
+.mission h2 .accent{color:var(--teal)}
+.mission-rule{width:52px;height:3px;border-radius:2px;background:var(--gold);margin:26px auto}
+.mission p.body{color:var(--muted);font-size:16.5px;max-width:38em;margin:0 auto;text-wrap:pretty}
+@media (max-width:560px){.mission{padding-bottom:56px}.mission-inner{padding:36px 4px 0}}
+
+/* ---------- sections ---------- */
+section{padding:64px 0}
+.sec-head{max-width:640px;margin-bottom:36px}
+.sec-kicker{font-size:13px;font-weight:700;letter-spacing:3px;color:var(--seal);margin-bottom:10px}
+.sec-head h2{font-size:clamp(26px,4vw,36px);font-weight:900}
+.sec-head p{margin-top:12px;color:var(--muted)}
+.alt{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+
+/* service includes */
+.includes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.inc{
+  background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:24px;
+}
+.inc-num{font-family:"Noto Serif TC",serif;font-size:15px;font-weight:900;color:var(--gold);letter-spacing:2px}
+.inc h3{font-size:19px;margin:10px 0 8px}
+.inc p{font-size:14.5px;color:var(--muted)}
+@media (max-width:880px){.includes{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.includes{grid-template-columns:1fr}}
+
+/* demo switcher */
+.demo-tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px}
+.demo-tab{
+  min-height:46px;padding:10px 22px;border-radius:999px;border:1px solid var(--line);
+  background:var(--surface);color:var(--muted);font-weight:700;font-size:15px;
+  transition:all .15s;
+}
+.demo-tab[aria-selected="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
+@media (prefers-color-scheme: dark){.demo-tab[aria-selected="true"]{color:#06231f}}
+.demo-stage{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:center}
+.demo-copy h3{font-size:26px;font-weight:900}
+.demo-copy p{margin-top:12px;color:var(--muted)}
+.demo-copy ul{margin:18px 0 0;padding:0;list-style:none}
+.demo-copy li{display:flex;gap:10px;padding:7px 0;font-size:15px;font-weight:500}
+.demo-copy li .tick{margin-top:4px}
+.demo-note{margin-top:20px;font-size:13px;color:var(--muted)}
+.demo-stage .mock{transform:none;width:100%}
+.fade{animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (max-width:880px){.demo-stage{grid-template-columns:1fr;gap:28px}}
+
+/* pricing */
+.price-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.price-card{
+  background:var(--teal-deep);color:#eaf4f1;border-radius:20px;padding:36px;
+  position:relative;overflow:hidden;
+}
+.price-card::after{
+  content:"匠";position:absolute;right:-18px;bottom:-46px;font-family:"Noto Serif TC",serif;
+  font-size:190px;font-weight:900;color:rgba(255,255,255,.06);line-height:1;pointer-events:none;
+}
+.price-label{font-size:13px;font-weight:700;letter-spacing:3px;color:#9fd4c9}
+.price-amount{font-family:"Noto Serif TC",serif;font-size:56px;font-weight:900;margin-top:10px;line-height:1.1}
+.price-amount small{font-size:20px;font-weight:700}
+.price-card p{color:#c4ddd7;margin-top:12px;font-size:15px;max-width:26em;position:relative;z-index:1}
+.price-card .btn{margin-top:26px;background:#fff;color:var(--teal-deep);position:relative;z-index:1}
+.price-list{list-style:none;margin:0;padding:0}
+.price-list li{display:flex;gap:12px;padding:14px 2px;border-bottom:1px solid var(--line);font-size:15.5px}
+.price-list li:first-child{padding-top:2px}
+.price-list .tick{margin-top:5px}
+.price-list b{font-weight:700}
+.price-list span{color:var(--muted)}
+.price-foot{margin-top:16px;font-size:13.5px;color:var(--muted)}
+.pay{margin-top:28px;padding-top:22px;border-top:1px solid rgba(255,255,255,.18);position:relative;z-index:1}
+.pay-label{font-size:13px;font-weight:700;letter-spacing:3px;color:#9fd4c9}
+.pay-methods{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.pay-method{
+  font-weight:700;font-size:14.5px;color:#eaf4f1;
+  border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:6px 16px;
+}
+.price-card .pay-note{margin-top:12px;font-size:13.5px;color:#c4ddd7}
+@media (max-width:880px){.price-grid{grid-template-columns:1fr;gap:28px}.price-card{padding:28px}}
+
+/* process */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:step}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px;position:relative}
+.step::before{
+  counter-increment:step;content:"0" counter(step);
+  font-family:"Noto Serif TC",serif;font-size:34px;font-weight:900;color:var(--teal-soft);
+  -webkit-text-stroke:1.5px var(--teal);display:block;line-height:1;margin-bottom:14px;
+}
+.step h3{font-size:18px;margin-bottom:8px}
+.step p{font-size:14.5px;color:var(--muted)}
+@media (max-width:880px){.steps{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.steps{grid-template-columns:1fr}}
+
+/* faq */
+.faq{max-width:760px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{
+  list-style:none;cursor:pointer;font-weight:700;font-size:16.5px;
+  padding:18px 36px 18px 2px;position:relative;min-height:56px;
+  display:flex;align-items:center;
+}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{
+  content:"+";position:absolute;right:6px;top:50%;transform:translateY(-50%);
+  font-size:24px;font-weight:400;color:var(--teal);transition:transform .2s;
+}
+.faq details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+.faq details p{padding:0 2px 20px;color:var(--muted);max-width:42em}
+
+/* cta + footer */
+.cta{
+  background:var(--teal-deep);color:#eaf4f1;border-radius:24px;padding:52px 36px;
+  text-align:center;position:relative;overflow:hidden;
+}
+.cta::before{
+  content:"站匠";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  font-family:"Noto Serif TC",serif;font-size:200px;font-weight:900;letter-spacing:30px;
+  color:rgba(255,255,255,.05);white-space:nowrap;pointer-events:none;
+}
+.cta h2{font-size:clamp(26px,4.5vw,38px);font-weight:900;position:relative}
+.cta p{margin:16px auto 0;color:#c4ddd7;max-width:32em;position:relative}
+.cta .btn{margin-top:30px;background:#fff;color:var(--teal-deep);position:relative}
+.cta-handle{margin-top:16px;font-size:14px;color:#9fd4c9;position:relative}
+footer{padding:36px 0 44px;color:var(--muted);font-size:14px}
+.foot{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between}
+.foot a{color:var(--teal);font-weight:700;text-decoration:none;padding:8px 0;display:inline-flex;min-height:36px;align-items:center}
+
+/* ---------- refinement ---------- */
+::selection{background:var(--teal);color:#fff}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:4px}
+body{
+  background:
+    radial-gradient(color-mix(in srgb,var(--teal) 7%,transparent) 1px,transparent 1.4px) 0 0/26px 26px,
+    linear-gradient(180deg,color-mix(in srgb,var(--teal-soft) 55%,var(--bg)),var(--bg) 520px);
+}
+header{box-shadow:0 1px 0 color-mix(in srgb,var(--gold) 35%,transparent),0 10px 30px rgba(8,63,58,.05)}
+.seal,.mission-seal{box-shadow:inset 0 0 0 2px rgba(255,255,255,.4),inset 0 0 0 4px var(--seal),inset 0 0 0 5px rgba(255,255,255,.25),0 6px 16px rgba(192,57,43,.28)}
+.btn{letter-spacing:.5px}
+.btn-primary{box-shadow:0 10px 24px color-mix(in srgb,var(--teal) 35%,transparent)}
+.btn-primary:hover{box-shadow:0 14px 30px color-mix(in srgb,var(--teal) 40%,transparent)}
+.btn-ghost{background:color-mix(in srgb,var(--surface) 70%,transparent)}
+.hero{padding:72px 0 76px}
+.eyebrow{border:1px solid color-mix(in srgb,var(--teal) 25%,transparent);background:color-mix(in srgb,var(--surface) 75%,var(--teal-soft))}
+.eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--seal)}
+.hero h1{letter-spacing:2px}
+.hero-lead{font-size:17.5px}
+.hero-points{padding-top:24px;border-top:1px solid var(--line)}
+.hero-stats{display:flex;gap:0;margin:26px 0 0;padding:0}
+.hero-stats>div{flex:1;padding:2px 18px;border-left:1px solid var(--line)}
+.hero-stats>div:first-child{padding-left:0;border-left:none}
+.hero-stats dt{font-family:"Noto Serif TC",serif;font-size:26px;font-weight:900;color:var(--teal);line-height:1.2;font-variant-numeric:tabular-nums}
+.hero-stats dd{margin:2px 0 0;font-size:13px;color:var(--muted);letter-spacing:1px}
+.hero .mock{position:relative;overflow:visible;transform:rotate(.8deg);transition:transform .35s ease}
+.hero .mock:hover{transform:rotate(0)}
+.hero .mock-bar{border-radius:15px 15px 0 0}
+.hero .mock-body{border-radius:0 0 15px 15px;background:var(--surface)}
+.hero .mock::after{
+  content:"首批訂單 HK$800";position:absolute;top:-16px;right:18px;z-index:2;
+  background:var(--seal);color:#fff;font-weight:700;font-size:13.5px;letter-spacing:1px;
+  padding:7px 16px;border-radius:999px;box-shadow:0 10px 22px rgba(192,57,43,.35);
+  transform:rotate(2deg);
+}
+.mock{border-radius:16px;box-shadow:0 30px 70px rgba(8,63,58,.16),0 4px 14px rgba(8,63,58,.08)}
+.mock-tag{display:inline-flex;align-items:center;gap:8px}
+.mock-tag::before{content:"";width:18px;height:2px;background:var(--gold)}
+.mission-inner{position:relative}
+.mission-inner::before{
+  content:"匠";position:absolute;left:50%;top:6px;transform:translateX(-50%);
+  font-family:"Noto Serif TC",serif;font-size:230px;font-weight:900;line-height:1;
+  color:color-mix(in srgb,var(--teal) 6%,transparent);pointer-events:none;
+}
+.mission-inner>*{position:relative}
+.sec-kicker{display:flex;align-items:center;gap:12px}
+.sec-kicker::after{content:"";width:44px;height:1px;background:color-mix(in srgb,var(--gold) 70%,transparent)}
+.k-num{font-family:"Noto Serif TC",serif;font-size:15px;letter-spacing:1px;color:var(--gold);font-variant-numeric:tabular-nums}
+.sec-head h2{letter-spacing:1px}
+.inc{border-radius:18px;padding:28px;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;position:relative;overflow:hidden}
+.inc::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,var(--gold),color-mix(in srgb,var(--gold) 15%,transparent));opacity:0;transition:opacity .25s}
+.inc:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--teal) 35%,var(--line));box-shadow:0 18px 40px rgba(8,63,58,.10)}
+.inc:hover::before{opacity:1}
+.inc-num{
+  display:inline-grid;place-items:center;min-width:46px;height:32px;padding:0 10px;
+  border:1px solid color-mix(in srgb,var(--gold) 55%,transparent);border-radius:999px;
+  background:color-mix(in srgb,var(--gold) 10%,transparent);
+  font-size:16px;letter-spacing:2px;font-variant-numeric:tabular-nums;
+}
+.demo-tab{transition:all .2s ease}
+.demo-tab:hover{border-color:var(--teal);color:var(--teal)}
+.demo-tab[aria-selected="true"]{box-shadow:0 10px 24px color-mix(in srgb,var(--teal) 32%,transparent)}
+.demo-tab[aria-selected="true"]:hover{color:#fff}
+@media (prefers-color-scheme: dark){.demo-tab[aria-selected="true"]:hover{color:#06231f}}
+.price-card,.cta{
+  background:
+    repeating-linear-gradient(135deg,rgba(255,255,255,.025) 0 2px,transparent 2px 14px),
+    linear-gradient(150deg,#0b4a43,var(--teal-deep) 60%);
+  box-shadow:0 30px 70px rgba(8,63,58,.28);
+}
+.price-card::before,.cta::after{
+  content:"";position:absolute;inset:12px;border:1px solid rgba(212,169,78,.4);
+  border-radius:14px;pointer-events:none;
+}
+.cta::after{border-radius:18px}
+.price-amount{font-variant-numeric:tabular-nums;letter-spacing:1px}
+.pay-method{background:rgba(255,255,255,.06)}
+.step{border-radius:18px;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.step:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--teal) 35%,var(--line));box-shadow:0 18px 40px rgba(8,63,58,.10)}
+.step::before{font-variant-numeric:tabular-nums}
+.faq summary{transition:color .2s}
+.faq summary:hover{color:var(--teal)}
+.faq details[open] summary{color:var(--teal)}
+footer{border-top:1px solid var(--line)}
+@media (max-width:880px){.hero{padding:44px 0 56px}}
+@media (max-width:560px){
+  .hero-stats dt{font-size:21px}
+  .hero-stats>div{padding:2px 12px}
+  .hero .mock::after{right:10px;font-size:12.5px;padding:6px 13px}
+  .mission-inner::before{font-size:170px}
+}
+
+/* ---------- language toggle ---------- */
+.lang-toggle{
+  min-height:42px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);
+  background:color-mix(in srgb,var(--surface) 70%,transparent);color:var(--muted);
+  font-weight:700;font-size:14px;white-space:nowrap;transition:all .15s;
+}
+.lang-toggle:hover{border-color:var(--teal);color:var(--teal)}
+body.en .brand-name{font-size:19px;letter-spacing:.5px;white-space:nowrap}
+body.en .hero h1,body.en .sec-head h2,body.en .mission h2{letter-spacing:0}
+body.en .eyebrow{letter-spacing:1px}
+body.en .sec-kicker{letter-spacing:2px}
+body.en .hero .mock::after{content:"Launch offer HK$800"}
+@media (max-width:760px){
+  .brand-sub{display:none}
+  .lang-toggle{padding:6px 10px;font-size:13.5px;min-height:38px}
+  .nav .btn{padding:8px 12px;font-size:13.5px}
+  body.en .brand-name{font-size:14.5px}
+  body.en .seal{width:36px;height:36px;font-size:13px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="站匠首頁">
+      <span class="seal" aria-hidden="true">站<br>匠</span>
+      <span>
+        <span class="brand-name">站匠</span>
+        <span class="brand-sub">ZAAMZOENG STUDIO</span>
+      </span>
+    </a>
+    <nav class="nav-links" aria-label="主要導覽">
+      <a href="#service">服務內容</a>
+      <a href="#demo">示範作品</a>
+      <a href="#price">收費</a>
+      <a href="#process">製作流程</a>
+      <a href="#faq">常見問題</a>
+    </nav>
+    <button class="lang-toggle" id="lang-toggle" type="button" aria-label="Switch to English">EN</button>
+    <a class="btn btn-primary" href="https://www.instagram.com/zaamzoeng.studio/" target="_blank" rel="noopener">Instagram 查詢</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- hero -->
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">小商戶網站製作 · 不限地區</span>
+        <h1>為小店，<br>造一頁<span class="accent">好網站</span>。</h1>
+        <p class="hero-lead">站匠為小商戶製作一頁式網站，將服務內容、營業時間、地址及聯絡方式集中於一頁，方便顧客快速查閱，並可直接透過 Instagram 私訊查詢。</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#demo">查看示範作品</a>
+          <a class="btn btn-ghost" href="#price">了解收費</a>
+        </div>
+        <div class="hero-points">
+          <span><span class="tick"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5 4.8 9 10 3" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>先看示範，合適才落單</span>
+          <span><span class="tick"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5 4.8 9 10 3" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>無需預付訂金</span>
+          <span><span class="tick"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5 4.8 9 10 3" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>文案一併包辦</span>
+        </div>
+        <dl class="hero-stats">
+          <div><dt>HK$800</dt><dd>開業首批訂單</dd></div>
+          <div><dt>HK$0</dt><dd>預付訂金</dd></div>
+          <div><dt>1 個月</dt><dd>免費小修改</dd></div>
+        </dl>
+      </div>
+      <div class="mock" aria-hidden="true">
+        <div class="mock-bar">
+          <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          <span class="mock-url">your-shop.example</span>
+        </div>
+        <div class="mock-body">
+          <div class="mock-tag">示範網站</div>
+          <div class="mock-title">小店一頁，<br>資料齊全。</div>
+          <p class="mock-desc">顧客開啟連結，即可查閱服務、時間與地址，無需逐頁搜尋。</p>
+          <div class="mock-rows">
+            <div class="mock-row"><b>服務內容</b><span>一目了然</span></div>
+            <div class="mock-row"><b>營業時間</b><span>清楚列明</span></div>
+            <div class="mock-row"><b>地址地圖</b><span>一按導航</span></div>
+          </div>
+          <div class="mock-btn">Instagram 即時查詢</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- mission -->
+  <section class="mission" id="mission" aria-label="品牌使命">
+    <div class="wrap">
+      <div class="mission-inner">
+        <span class="mission-seal" aria-hidden="true">站<br>匠</span>
+        <p class="mission-kicker">品牌使命</p>
+        <h2>讓每一間小店，無論身處何地，都擁有一個<span class="accent">值得信賴</span>的網上門面。</h2>
+        <div class="mission-rule" aria-hidden="true"></div>
+        <p class="body">站匠相信，小店的價值不在規模，而在用心經營。我們以合理的收費與清楚的流程，為小商戶製作一頁式網站，讓顧客更容易認識你的店舖、查閱所需資料，並放心與你聯絡。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- service -->
+  <section class="alt" id="service">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-kicker"><span class="k-num">01</span>服務內容</p>
+        <h2>一頁網站，包含甚麼？</h2>
+        <p>小商戶需要的資料，其實不多。站匠將最重要的一頁做好，讓顧客在最短時間內找到所需資訊，並直接與你聯絡。</p>
+      </div>
+      <div class="includes">
+        <div class="inc">
+          <div class="inc-num">01</div>
+          <h3>服務與產品介紹</h3>
+          <p>餐牌、課程、產品清單或服務項目，整理成清晰易讀的版面，重點一目了然。</p>
+        </div>
+        <div class="inc">
+          <div class="inc-num">02</div>
+          <h3>營業時間與地址</h3>
+          <p>營業時間、店舖地址及地圖連結集中展示，減少顧客逐一查詢的需要。</p>
+        </div>
+        <div class="inc">
+          <div class="inc-num">03</div>
+          <h3>即時查詢按鈕</h3>
+          <p>頁面設有 Instagram 私訊查詢入口，顧客看完資料即可直接聯絡，無需另行搜尋帳戶。</p>
+        </div>
+        <div class="inc">
+          <div class="inc-num">04</div>
+          <h3>文案撰寫</h3>
+          <p>網站文字由站匠撰寫整理，商戶只需提供基本資料，無需自行撰寫宣傳文案。</p>
+        </div>
+        <div class="inc">
+          <div class="inc-num">05</div>
+          <h3>手機版面</h3>
+          <p>大部分顧客以手機瀏覽，版面按手機閱讀習慣設計，字體大小與按鈕位置均經調整。</p>
+        </div>
+        <div class="inc">
+          <div class="inc-num">06</div>
+          <h3>一個月小修改</h3>
+          <p>網站完成後一個月內，文字、時間、價格等小修改免費處理，確保資料保持準確。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- demo -->
+  <section id="demo">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-kicker"><span class="k-num">02</span>示範作品</p>
+        <h2>先看示範，再作決定</h2>
+        <p>以下為不同行業的一頁網站示範。委託製作前，站匠會先按你的店舖資料製作預覽，確認合適後才正式落單。</p>
+      </div>
+      <div class="demo-tabs" role="tablist" aria-label="示範行業">
+        <button class="demo-tab" role="tab" aria-selected="true" data-demo="food">餐飲小店</button>
+        <button class="demo-tab" role="tab" aria-selected="false" data-demo="edu">教育中心</button>
+        <button class="demo-tab" role="tab" aria-selected="false" data-demo="retail">零售店舖</button>
+      </div>
+      <div class="demo-stage">
+        <div class="demo-copy" id="demo-copy"></div>
+        <div class="mock" id="demo-mock" aria-label="示範網站預覽"></div>
+      </div>
+      <p class="demo-note">＊以上為示範作品，店名及資料均為虛構，並非真實商戶網站。</p>
+    </div>
+  </section>
+
+  <!-- price -->
+  <section class="alt" id="price">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-kicker"><span class="k-num">03</span>收費</p>
+        <h2>開業首批，劃一收費</h2>
+        <p>站匠剛開始接受委託，首批訂單以優惠價製作，換取真實作品與口碑。收費內容如下，不設隱藏項目。</p>
+      </div>
+      <div class="price-grid">
+        <div class="price-card">
+          <div class="price-label">開業首批訂單</div>
+          <div class="price-amount"><small>HK$</small>800</div>
+          <p>一頁式網站製作，包含設計、文案及一個月小修改（不包括網域及主機費用）。先看示範預覽，確認合適才付款落單，無需預付訂金。</p>
+          <a class="btn" href="https://www.instagram.com/zaamzoeng.studio/" target="_blank" rel="noopener">Instagram 私訊查詢</a>
+          <div class="pay">
+            <p class="pay-label">付款方式</p>
+            <div class="pay-methods">
+              <span class="pay-method">FPS 轉數快</span>
+              <span class="pay-method">PayMe</span>
+              <span class="pay-method">AlipayHK</span>
+            </div>
+            <p class="pay-note">確認示範合適後才付款，付款資料於落單時提供。</p>
+          </div>
+        </div>
+        <div>
+          <ul class="price-list">
+            <li><span class="tick"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5 4.8 9 10 3" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><b>一頁網站設計</b><span> — 按店舖行業與風格度身製作</span></div></li>
+            <li><span class="tick"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5 4.8 9 10 3" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><b>文案撰寫</b><span> — 商戶提供基本資料即可</span></div></li>
+            <li><span class="tick"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5 4.8 9 10 3" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><b>手機及電腦版面</b><span> — 兩種裝置均可清晰瀏覽</span></div></li>
+            <li><span class="tick"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5 4.8 9 10 3" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><b>查詢及地圖連結</b><span> — Instagram 私訊與地址導航</span></div></li>
+            <li><span class="tick"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5 4.8 9 10 3" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><b>一個月小修改</b><span> — 文字、時間、價格等免費調整</span></div></li>
+          </ul>
+          <p class="price-foot">網域名稱及網站主機費用按實際需要另行報價，落單前會先說明清楚，商戶可自行決定。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- process -->
+  <section id="process">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-kicker"><span class="k-num">04</span>製作流程</p>
+        <h2>四個步驟，簡單清楚</h2>
+        <p>整個過程透過 Instagram 私訊溝通，商戶無需到場，亦無需處理任何技術事項。</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <h3>私訊查詢</h3>
+          <p>透過 Instagram 私訊告知店舖行業與基本資料，站匠會回覆製作建議。</p>
+        </div>
+        <div class="step">
+          <h3>製作預覽</h3>
+          <p>站匠按你的資料製作網站預覽，讓你先看實際效果，無需預付任何費用。</p>
+        </div>
+        <div class="step">
+          <h3>確認落單</h3>
+          <p>預覽合適才正式委託；如需調整，可提出修改意見後再作確認。</p>
+        </div>
+        <div class="step">
+          <h3>交付使用</h3>
+          <p>網站完成後交付連結，可放於 Instagram 簡介及店內宣傳，一個月內小修改免費。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- faq -->
+  <section class="alt" id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-kicker"><span class="k-num">05</span>常見問題</p>
+        <h2>委託前，先了解清楚</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>需要預付訂金嗎？</summary>
+          <p>不需要。站匠採用「先看示範，合適才落單」的方式：先按你的店舖資料製作預覽，你確認設計合適後才正式委託及付款。</p>
+        </details>
+        <details>
+          <summary>我沒有文案和照片，可以製作嗎？</summary>
+          <p>可以。網站文案由站匠撰寫，你只需提供店名、服務內容、營業時間及地址等基本資料。照片方面可使用你現有的店舖相片，如暫時未有，亦可先以文字版面製作。</p>
+        </details>
+        <details>
+          <summary>HK$800 包括甚麼？有其他收費嗎？</summary>
+          <p>包括一頁網站設計、文案撰寫、手機及電腦版面、查詢與地圖連結，以及一個月小修改。網域名稱及網站主機如有需要，費用會按實際情況另行報價，落單前先說明，不會事後追加。付款可使用 FPS 轉數快、PayMe 或 AlipayHK，確認示範合適後才付款。</p>
+        </details>
+        <details>
+          <summary>網站完成後，資料有變怎麼辦？</summary>
+          <p>完成後一個月內，營業時間、價格、聯絡方式等小修改免費處理。一個月後如需更新，亦可私訊查詢，按修改內容報價。</p>
+        </details>
+        <details>
+          <summary>我的店舖適合一頁網站嗎？</summary>
+          <p>餐飲、零售、教育、美容、維修等以查詢及預約為主的小商戶均適合。一頁網站集中展示最重要資料，讓顧客快速了解並直接聯絡，正是小店最需要的功能。如不確定，歡迎先私訊查詢。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- cta -->
+  <section>
+    <div class="wrap">
+      <div class="cta">
+        <h2>先看示範，合適才落單</h2>
+        <p>歡迎透過 Instagram 私訊查詢，告知你的店舖行業，站匠會為你製作專屬預覽。</p>
+        <a class="btn" href="https://www.instagram.com/zaamzoeng.studio/" target="_blank" rel="noopener">Instagram 私訊查詢</a>
+        <p class="cta-handle">@zaamzoeng.studio</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>站匠 ZAAMZOENG STUDIO — 為小商戶製作一頁式網站，不限地區</span>
+    <a href="https://www.instagram.com/zaamzoeng.studio/" target="_blank" rel="noopener">@zaamzoeng.studio</a>
+  </div>
+</footer>
+
+<script>
+var DEMOS = {
+  zh: {
+    food: {
+      title: "餐飲小店：一頁看齊餐牌與時間",
+      desc: "顧客最常查詢的餐牌、營業時間及地址，集中於一頁展示。配合 Instagram 查詢按鈕，方便顧客預先查詢座位或外賣安排。",
+      points: ["招牌菜式與價格一目了然", "營業時間及休息日清楚列明", "地址地圖一按導航"],
+      tag: "餐飲示範",
+      name: "阿珍茶餐廳",
+      intro: "街坊老店，即叫即炒。早餐、午市套餐及下午茶，全日供應。",
+      rows: [["招牌菜式", "沙嗲牛肉麵 · 乾炒牛河"], ["營業時間", "每日 07:00 – 22:00"], ["地址", "旺角通菜街（示範）"]],
+      btn: "Instagram 查詢座位"
+    },
+    edu: {
+      title: "教育中心：課程與試堂一頁辦妥",
+      desc: "課程級別、時間表及收費集中展示，家長無需逐一私訊查詢。頁面設有試堂查詢入口，方便家長直接聯絡安排。",
+      points: ["課程級別與時間表清晰分類", "收費及試堂安排公開列明", "一按私訊預約試堂"],
+      tag: "教育示範",
+      name: "知學教育中心",
+      intro: "小學至初中全科補習，小班教學，定期評估學習進度。",
+      rows: [["課程", "中文 · 英文 · 數學"], ["上課時間", "週一至週六"], ["地址", "沙田石門（示範）"]],
+      btn: "Instagram 預約試堂"
+    },
+    retail: {
+      title: "零售店舖：產品清單加即時查詢",
+      desc: "主打產品、價格範圍及店舖資料一頁展示，顧客看完即可私訊查詢存貨，減少來回溝通，節省雙方時間。",
+      points: ["主打產品與價格範圍列明", "新貨消息可隨時更新", "一按私訊查詢存貨"],
+      tag: "零售示範",
+      name: "好物雜貨店",
+      intro: "精選生活雜貨與本地手作，每週更新貨品，歡迎到店選購。",
+      rows: [["主打產品", "生活雜貨 · 手作禮品"], ["營業時間", "每日 11:00 – 20:00"], ["地址", "深水埗大南街（示範）"]],
+      btn: "Instagram 查詢存貨"
+    }
+  },
+  en: {
+    food: {
+      title: "Restaurants: menu and hours on one page",
+      desc: "The menu, opening hours and address customers ask about most, all on one page — with an Instagram button so they can check seating or takeaway arrangements in advance.",
+      points: ["Signature dishes and prices at a glance", "Opening hours and rest days clearly listed", "Address with one-tap directions"],
+      tag: "Restaurant demo",
+      name: "Ah Jan Cha Chaan Teng",
+      intro: "A neighbourhood favourite, cooked to order. Breakfast, lunch sets and afternoon tea served all day.",
+      rows: [["Signature dishes", "Satay beef noodles · Beef chow fun"], ["Opening hours", "Daily 07:00 – 22:00"], ["Address", "Tung Choi Street, Mong Kok (demo)"]],
+      btn: "Check seating on Instagram"
+    },
+    edu: {
+      title: "Education centres: courses and trial lessons, sorted",
+      desc: "Course levels, timetables and fees in one place, so parents don't need to message back and forth. A trial-lesson button lets them get in touch directly.",
+      points: ["Course levels and timetables clearly organised", "Fees and trial arrangements listed upfront", "One tap to book a trial lesson"],
+      tag: "Education demo",
+      name: "WiseLearn Education Centre",
+      intro: "All-subject tutoring for primary to junior secondary students, in small classes with regular progress reviews.",
+      rows: [["Courses", "Chinese · English · Mathematics"], ["Class times", "Monday to Saturday"], ["Address", "Shek Mun, Sha Tin (demo)"]],
+      btn: "Book a trial on Instagram"
+    },
+    retail: {
+      title: "Retail shops: product list plus instant enquiries",
+      desc: "Featured products, price ranges and shop details on one page. Customers can message to check stock straight away, saving time on both sides.",
+      points: ["Featured products and price ranges listed", "New arrivals updated anytime", "One tap to check stock"],
+      tag: "Retail demo",
+      name: "Good Goods Store",
+      intro: "Curated everyday goods and local handmade pieces, refreshed weekly. Come and browse in store.",
+      rows: [["Featured", "Home goods · Handmade gifts"], ["Opening hours", "Daily 11:00 – 20:00"], ["Address", "Tai Nan Street, Sham Shui Po (demo)"]],
+      btn: "Check stock on Instagram"
+    }
+  }
+};
+var lang = "zh";
+var curDemo = "food";
+
+var copyEl = document.getElementById("demo-copy");
+var mockEl = document.getElementById("demo-mock");
+var tabs = document.querySelectorAll(".demo-tab");
+var tickSvg = '<span class="tick"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5 4.8 9 10 3" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
+
+function renderDemo(key) {
+  curDemo = key;
+  var d = DEMOS[lang][key];
+  var points = d.points.map(function (p) { return "<li>" + tickSvg + "<span>" + p + "</span></li>"; }).join("");
+  copyEl.innerHTML = "<h3>" + d.title + "</h3><p>" + d.desc + "</p><ul>" + points + "</ul>";
+  var rows = d.rows.map(function (r) {
+    return '<div class="mock-row"><b>' + r[0] + "</b><span>" + r[1] + "</span></div>";
+  }).join("");
+  mockEl.innerHTML =
+    '<div class="mock-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span>' +
+    '<span class="mock-url">demo.zaamzoeng.studio</span></div>' +
+    '<div class="mock-body"><div class="mock-tag">' + d.tag + '</div>' +
+    '<div class="mock-title">' + d.name + "</div>" +
+    '<p class="mock-desc">' + d.intro + "</p>" +
+    '<div class="mock-rows">' + rows + "</div>" +
+    '<div class="mock-btn">' + d.btn + "</div></div>";
+  copyEl.classList.remove("fade"); mockEl.classList.remove("fade");
+  void copyEl.offsetWidth;
+  copyEl.classList.add("fade"); mockEl.classList.add("fade");
+}
+
+tabs.forEach(function (tab) {
+  tab.addEventListener("click", function () {
+    tabs.forEach(function (t) { t.setAttribute("aria-selected", "false"); });
+    tab.setAttribute("aria-selected", "true");
+    renderDemo(tab.getAttribute("data-demo"));
+  });
+});
+
+
+/* ---------- language toggle ---------- */
+var EN = {
+  "站匠": "ZaamZoeng Studio",
+  "ZAAMZOENG STUDIO": "ONE-PAGE WEBSITES",
+  "服務內容": "Services",
+  "示範作品": "Demos",
+  "收費": "Pricing",
+  "製作流程": "Process",
+  "常見問題": "FAQ",
+  "Instagram 查詢": "Instagram",
+  "小商戶網站製作 · 不限地區": "Websites for small businesses · Anywhere",
+  "為小店，": "For small shops,",
+  "造一頁": "a great ",
+  "好網站": "one-page website",
+  "。": ".",
+  "站匠為小商戶製作一頁式網站，將服務內容、營業時間、地址及聯絡方式集中於一頁，方便顧客快速查閱，並可直接透過 Instagram 私訊查詢。":
+    "ZaamZoeng Studio builds one-page websites for small businesses — services, opening hours, address and contact details all on a single page, so customers can find what they need fast and message you on Instagram right away.",
+  "查看示範作品": "See the demos",
+  "了解收費": "View pricing",
+  "先看示範，合適才落單": "See a demo first — order only if it fits",
+  "無需預付訂金": "No deposit required",
+  "文案一併包辦": "Copywriting included",
+  "開業首批訂單": "Launch offer — first orders",
+  "預付訂金": "Upfront deposit",
+  "1 個月": "1 month",
+  "免費小修改": "Free minor updates",
+  "示範網站": "Demo site",
+  "小店一頁，": "Your shop on one page —",
+  "資料齊全。": "everything covered.",
+  "顧客開啟連結，即可查閱服務、時間與地址，無需逐頁搜尋。":
+    "Customers open one link and see your services, hours and address — no digging through pages.",
+  "一目了然": "At a glance",
+  "營業時間": "Opening hours",
+  "清楚列明": "Clearly listed",
+  "地址地圖": "Address & map",
+  "一按導航": "One-tap directions",
+  "Instagram 即時查詢": "Message us on Instagram",
+  "品牌使命": "Our mission",
+  "讓每一間小店，無論身處何地，都擁有一個": "Every small shop, wherever it is, deserves a ",
+  "值得信賴": "trusted",
+  "的網上門面。": " online storefront.",
+  "站匠相信，小店的價值不在規模，而在用心經營。我們以合理的收費與清楚的流程，為小商戶製作一頁式網站，讓顧客更容易認識你的店舖、查閱所需資料，並放心與你聯絡。":
+    "We believe a small shop's worth lies not in its size, but in the care behind it. With fair pricing and a clear process, we build one-page websites that help customers discover your shop, find the details they need, and contact you with confidence.",
+  "一頁網站，包含甚麼？": "What's included in a one-page site?",
+  "小商戶需要的資料，其實不多。站匠將最重要的一頁做好，讓顧客在最短時間內找到所需資訊，並直接與你聯絡。":
+    "A small business doesn't need much information online — it needs the right page. We make that one page count, so customers find what they need quickly and contact you directly.",
+  "服務與產品介紹": "Services & products",
+  "餐牌、課程、產品清單或服務項目，整理成清晰易讀的版面，重點一目了然。":
+    "Menus, courses, product lists or service items, organised into a clear, easy-to-read layout with the essentials front and centre.",
+  "營業時間與地址": "Hours & address",
+  "營業時間、店舖地址及地圖連結集中展示，減少顧客逐一查詢的需要。":
+    "Opening hours, shop address and a map link in one place, so customers don't have to ask one by one.",
+  "即時查詢按鈕": "Instant enquiry button",
+  "頁面設有 Instagram 私訊查詢入口，顧客看完資料即可直接聯絡，無需另行搜尋帳戶。":
+    "An Instagram message button on the page lets customers contact you as soon as they've read the details — no searching for your account.",
+  "文案撰寫": "Copywriting",
+  "網站文字由站匠撰寫整理，商戶只需提供基本資料，無需自行撰寫宣傳文案。":
+    "We write and polish all the website copy. You just provide the basic details — no need to write promotional text yourself.",
+  "手機版面": "Mobile-first layout",
+  "大部分顧客以手機瀏覽，版面按手機閱讀習慣設計，字體大小與按鈕位置均經調整。":
+    "Most customers browse on their phones, so the layout is designed for mobile reading, with type sizes and button placement carefully tuned.",
+  "一個月小修改": "One month of minor updates",
+  "網站完成後一個月內，文字、時間、價格等小修改免費處理，確保資料保持準確。":
+    "For one month after launch, small changes to text, hours or prices are handled free of charge, keeping your details accurate.",
+  "先看示範，再作決定": "See a demo before you decide",
+  "以下為不同行業的一頁網站示範。委託製作前，站匠會先按你的店舖資料製作預覽，確認合適後才正式落單。":
+    "Below are one-page demos for different trades. Before you commit, we'll build a preview using your shop's details — you only place an order once you're happy with it.",
+  "餐飲小店": "Restaurant",
+  "教育中心": "Education centre",
+  "零售店舖": "Retail shop",
+  "＊以上為示範作品，店名及資料均為虛構，並非真實商戶網站。":
+    "* Demos only — shop names and details are fictional, not real businesses.",
+  "開業首批，劃一收費": "Launch offer: one flat price",
+  "站匠剛開始接受委託，首批訂單以優惠價製作，換取真實作品與口碑。收費內容如下，不設隱藏項目。":
+    "We've just started taking commissions, so our first orders are priced as a launch offer while we build our portfolio and reputation. Everything included is listed below — no hidden charges.",
+  "一頁式網站製作，包含設計、文案及一個月小修改（不包括網域及主機費用）。先看示範預覽，確認合適才付款落單，無需預付訂金。":
+    "One-page website including design, copywriting and one month of minor updates (domain and hosting not included). See your preview first and pay only when you're happy — no deposit required.",
+  "Instagram 私訊查詢": "DM us on Instagram",
+  "付款方式": "Payment methods",
+  "FPS 轉數快": "FPS",
+  "確認示範合適後才付款，付款資料於落單時提供。":
+    "Pay only after you've approved your demo. Payment details are provided when you order.",
+  "一頁網站設計": "One-page website design",
+  "— 按店舖行業與風格度身製作": "— tailored to your trade and style",
+  "— 商戶提供基本資料即可": "— just provide the basic details",
+  "手機及電腦版面": "Mobile & desktop layouts",
+  "— 兩種裝置均可清晰瀏覽": "— clear and readable on both",
+  "查詢及地圖連結": "Enquiry & map links",
+  "— Instagram 私訊與地址導航": "— Instagram messages and directions",
+  "— 文字、時間、價格等免費調整": "— free tweaks to text, hours and prices",
+  "網域名稱及網站主機費用按實際需要另行報價，落單前會先說明清楚，商戶可自行決定。":
+    "Domain name and hosting, if needed, are quoted separately based on actual cost and explained before you order — the choice is yours.",
+  "四個步驟，簡單清楚": "Four simple steps",
+  "整個過程透過 Instagram 私訊溝通，商戶無需到場，亦無需處理任何技術事項。":
+    "Everything happens over Instagram messages. No need to meet in person, and no technical work on your side.",
+  "私訊查詢": "Message us",
+  "透過 Instagram 私訊告知店舖行業與基本資料，站匠會回覆製作建議。":
+    "Send us a DM with your trade and basic details, and we'll reply with suggestions for your site.",
+  "製作預覽": "We build a preview",
+  "站匠按你的資料製作網站預覽，讓你先看實際效果，無需預付任何費用。":
+    "We build a preview from your details so you can see the real thing first — nothing to pay upfront.",
+  "確認落單": "Confirm your order",
+  "預覽合適才正式委託；如需調整，可提出修改意見後再作確認。":
+    "Only commission us once the preview works for you. Want changes? Tell us, and confirm after the revisions.",
+  "交付使用": "Launch & use",
+  "網站完成後交付連結，可放於 Instagram 簡介及店內宣傳，個月內小修改免費。":
+    "We deliver your link to put in your Instagram bio and in-store promotions, with free minor updates for one month.",
+  "網站完成後交付連結，可放於 Instagram 簡介及店內宣傳，一個月內小修改免費。":
+    "We deliver your link to put in your Instagram bio and in-store promotions, with free minor updates for one month.",
+  "委託前，先了解清楚": "Good to know before you order",
+  "需要預付訂金嗎？": "Do I need to pay a deposit?",
+  "不需要。站匠採用「先看示範，合適才落單」的方式：先按你的店舖資料製作預覽，你確認設計合適後才正式委託及付款。":
+    "No. We work on a \u201Csee the demo first, order only if it fits\u201D basis: we build a preview from your shop's details, and you only commission and pay once you're happy with the design.",
+  "我沒有文案和照片，可以製作嗎？": "I don't have copy or photos. Can you still build it?",
+  "可以。網站文案由站匠撰寫，你只需提供店名、服務內容、營業時間及地址等基本資料。照片方面可使用你現有的店舖相片，如暫時未有，亦可先以文字版面製作。":
+    "Yes. We write the copy for you — just provide basics like your shop name, services, opening hours and address. For photos, we can use ones you already have; if you don't have any yet, we can start with a text-based layout.",
+  "HK$800 包括甚麼？有其他收費嗎？": "What does HK$800 include? Any other charges?",
+  "包括一頁網站設計、文案撰寫、手機及電腦版面、查詢與地圖連結，以及一個月小修改。網域名稱及網站主機如有需要，費用會按實際情況另行報價，落單前先說明，不會事後追加。付款可使用 FPS 轉數快、PayMe 或 AlipayHK，確認示範合適後才付款。":
+    "It includes the one-page design, copywriting, mobile and desktop layouts, enquiry and map links, and one month of minor updates. Domain and hosting, if needed, are quoted separately based on actual cost and explained before you order — never added afterwards. Payment is by FPS, PayMe or AlipayHK, and only after you've approved your demo.",
+  "網站完成後，資料有變怎麼辦？": "What if my details change after launch?",
+  "完成後一個月內，營業時間、價格、聯絡方式等小修改免費處理。一個月後如需更新，亦可私訊查詢，按修改內容報價。":
+    "Within the first month, small changes to opening hours, prices or contact details are free. After that, just message us and we'll quote based on what's needed.",
+  "我的店舖適合一頁網站嗎？": "Is a one-page site right for my shop?",
+  "餐飲、零售、教育、美容、維修等以查詢及預約為主的小商戶均適合。一頁網站集中展示最重要資料，讓顧客快速了解並直接聯絡，正是小店最需要的功能。如不確定，歡迎先私訊查詢。":
+    "Yes for most small businesses that run on enquiries and bookings — restaurants, retail, education, beauty, repairs and more. A one-page site puts your most important details in one place so customers can understand quickly and contact you directly. Not sure? Message us and ask.",
+  "歡迎透過 Instagram 私訊查詢，告知你的店舖行業，站匠會為你製作專屬預覽。":
+    "Message us on Instagram with your trade, and we'll create a preview made for your shop.",
+  "站匠 ZAAMZOENG STUDIO — 為小商戶製作一頁式網站，不限地區":
+    "ZaamZoeng Studio — one-page websites for small businesses, anywhere"
+};
+
+var textNodes = [];
+(function collect(node) {
+  if (node.nodeType === 3) { textNodes.push(node); return; }
+  if (node.nodeType !== 1) return;
+  var tag = node.tagName;
+  if (tag === "SCRIPT" || tag === "STYLE") return;
+  if (node.id === "demo-copy" || node.id === "demo-mock") return;
+  for (var i = 0; i < node.childNodes.length; i++) collect(node.childNodes[i]);
+})(document.body);
+var originals = textNodes.map(function (n) { return n.nodeValue; });
+
+var ariaMap = [
+  [".brand", "站匠首頁", "ZaamZoeng Studio home"],
+  [".nav-links", "主要導覽", "Main navigation"],
+  [".demo-tabs", "示範行業", "Demo trades"],
+  ["#demo-mock", "示範網站預覽", "Demo website preview"],
+  [".mission", "品牌使命", "Our mission"]
+];
+
+function applyLang(next) {
+  lang = next;
+  document.body.classList.toggle("en", lang === "en");
+  document.documentElement.lang = lang === "en" ? "en" : "zh-Hant";
+  document.title = lang === "en" ? "ZaamZoeng Studio | One-Page Websites for Small Shops" : "站匠｜小店網站製作";
+  var meta = document.querySelector('meta[name="description"]');
+  if (meta) meta.setAttribute("content", lang === "en"
+    ? "ZaamZoeng Studio builds one-page websites for small businesses, anywhere. Online commissions — see a demo first, order only if it fits. Launch offer HK$800."
+    : "站匠為小商戶製作一頁式網站，不限地區，線上委託，先看示範，合適才落單，開業首批訂單 HK$800。");
+  textNodes.forEach(function (node, i) {
+    var orig = originals[i];
+    var core = orig.trim();
+    if (lang === "en" && EN[core]) {
+      var lead = orig.match(/^\s*/)[0], trail = orig.match(/\s*$/)[0];
+      node.nodeValue = lead + EN[core] + trail;
+    } else {
+      node.nodeValue = orig;
+    }
+  });
+  ariaMap.forEach(function (row) {
+    var el = document.querySelector(row[0]);
+    if (el) el.setAttribute("aria-label", lang === "en" ? row[2] : row[1]);
+  });
+  var toggle = document.getElementById("lang-toggle");
+  toggle.textContent = lang === "en" ? "中文" : "EN";
+  toggle.setAttribute("aria-label", lang === "en" ? "切換至中文" : "Switch to English");
+  renderDemo(curDemo);
+}
+
+document.getElementById("lang-toggle").addEventListener("click", function () {
+  applyLang(lang === "en" ? "zh" : "en");
+});
+
+renderDemo("food");
+</script>
+</body>
+</html>
